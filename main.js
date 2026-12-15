@@ -27,11 +27,25 @@ const REVIEWS = [
       "I had an amazing experience with Janet! In only 10 sessions, I was able to increase my SAT score by 110 points. I learned critical skills and strategies that helped me be successful on the exam that I did not learn from anywhere else. I would highly recommend Janet for anyone who is looking to be successful on their SAT exam or with anything else in academics.",
   },
   {
-    name: "Frank",
+    name: "Hartly",
     grade: "12th grade",
     subject: "SAT",
     quote:
       "Super Sharp, knows her stuff. Now let's break 1500! Really excited everything there is an unlock I feel like \"that has gotta be a ten point jump right there!\". Hope to keep getting more of those and of course the necessary hundreds of practice questions. Thanks.",
+  },
+  {
+    name: "Joylynn",
+    grade: "",
+    subject: "SAT",
+    quote:
+      "Janet is very professional and knowledgeable. Her tutoring sessions were very informative and she gave great advice on the practice tests. I highly recommend her!!",
+  },
+  {
+    name: "Yoon",
+    grade: "Parent",
+    subject: "SAT",
+    quote:
+      "I’m so glad I found Ms. Janet for my daughter’s SAT prep! She provided such clear, easy-to-follow guidance in a calm atmosphere and is incredibly knowledgeable about the entire curriculum.",
   },
 ];
 
@@ -137,7 +151,7 @@ function initReviews() {
     const r = REVIEWS[currentIndex];
     quote.textContent = r.quote;
     name.textContent = r.name;
-    meta.textContent = `· ${r.grade}`;
+    meta.textContent = r.grade ? `· ${r.grade}` : "";
     tag.textContent = r.subject;
     counter.textContent = `${currentIndex + 1} / ${n}`;
     dots.forEach((d, i) => {
