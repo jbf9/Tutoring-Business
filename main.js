@@ -10,6 +10,11 @@
    ------------------------------------------------------------- */
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCXBbRYzeYn_pcEOM1XUREd72qIfN8F16-3O7HMis0JeNijmnfNFN7Z78JtxhW7Co/exec";
 
+/* Set to true to let the contact form send messages again. While false,
+   pressing "Send message" sends nothing and shows CLOSED_EMAIL instead. */
+const ACCEPTING_NEW_STUDENTS = false;
+const CLOSED_EMAIL = "janet@tutoringbyjanet.com";
+
 /* -------------------------------------------------------------
    2. REVIEWS — add a new review by copying one of these blocks.
    ------------------------------------------------------------- */
@@ -190,6 +195,18 @@ function initForm() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     setStatus("", "");
+
+    // ---- Closed to new students: send nothing, point to email ----
+    if (!ACCEPTING_NEW_STUDENTS) {
+      status.textContent = "I'm not accepting new students right now, so this form is turned off. Please email me directly at ";
+      const link = document.createElement("a");
+      link.href = `mailto:${CLOSED_EMAIL}`;
+      link.textContent = CLOSED_EMAIL;
+      link.className = "font-semibold underline underline-offset-2";
+      status.append(link, ".");
+      status.style.color = "#c0492f";
+      return;
+    }
 
     // ---- Validate ----
     const data = collect(form);
